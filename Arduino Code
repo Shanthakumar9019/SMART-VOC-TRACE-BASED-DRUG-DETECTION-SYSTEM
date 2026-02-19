@@ -1,0 +1,60 @@
+#define BLYNK_TEMPLATE_ID "TMPL3JVUQT3Aw"   
+#define BLYNK_TEMPLATE_NAME "alcohol detector"   
+#define BLYNK_AUTH_TOKEN "VeQR6J82xA9BUpOgV-EtnRfoutgIh5ID"   
+#include <WiFi.h>   
+#include <BlynkSimpleEsp32.h>   
+// ---------------- USER SETTINGS --------------- - char ssid [] = "1234"; char pass [] =  
+"12345678";  
+// ---------------- PIN SETTINGS ----------------  
+#define MQ135_PIN 34   // Analog pin (A0 on ESP32 => GPIO34)   
+#define BUZZER_PIN 26 // Digital pin for buzzer   
+#define LED_PIN 18     // Digital pin for LED // ---------------- VARIABLES ---------------- int threshold = 1800; // Change value if sensor is too sensitive or 
+not sensitive int sensorValue = 0;   
+BlynkTimer timer; 
+// ---------------- FUNCTION ---------------- void
+#define MQ135_PIN 34   // Analog pin (A0 on ESP32 => GPIO34)   
+#define BUZZER_PIN 26 // Digital pin for buzzer   
+#define LED_PIN 18     // Digital pin for LED // ---------------- VARIABLES ---------------- int threshold = 1800; // Change value if sensor is too sensitive or 
+not sensitive int sensorValue = 0;   
+BlynkTimer timer;     
+// ---------------- FUNCTION ---------------- void 
+send SensorData () {   sensorValue = 
+analogRead (MQ135_PIN);   
+Serial.println(sensorValue);   
+// Send value to Blynk   
+Blynk.virtualWrite(V0, sensorValue);  if 
+(sensorValue > threshold) {    
+Activate alarm     digitalWrite 
+ //  
+(BUZZER_PIN, HIGH);     digitalWrite 
+(LED_PIN, HIGH);   
+// Send notification (only once every 15 seconds)   
+Blynk.logEvent("alcohol_detected", "⚠️ Alcohol detected in air!");   
+Serial.println("ALCOHOL DETECTED!");    
+} else {   
+// Turn off alarm     digitalWrite \
+(BUZZER_PIN, LOW);     digitalWrite 
+(LED_PIN, LOW);    }   
+}   
+// ---------------- SETUP --------------- - void setup () {  
+Serial.begin(115200);    
+pinMode (BUZZER_PIN,  
+OUTPUT);  pinMode (LED_PIN,  
+OUTPUT);   digitalWrite  
+(BUZZER_PIN, LOW);   digitalWrite  
+(LED_PIN, LOW);   // Connect to  
+Blynk and WiFi    
+Blynk.begin(BLYNK_AUTH_TOKE 
+N, ssid, pass);   
+// Run function every 1 second   
+(1000L, sendSensorData);   
+}   
+// ---------------- LOOP --------------- 
+void loo () {   Blynk.run ();  
+timer.run ();   
+}   
+timer. setInterval 
+      
+
+
+
